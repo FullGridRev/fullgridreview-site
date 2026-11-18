@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGR Weekly · Nov 16, 2026 · Vegas countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* Layout: one 640px reading column, like an email, with telemetry-style data readouts. Single dark look, matching fullgridreview.com. */
+:root{
+  color-scheme: dark;
+  --bg:#0d0f12;
+  --panel:#141820;
+  --line:#232a35;
+  --fg:#e6ebf2;
+  --muted:#8b97a8;
+  --accent:#2fd8f0;
+  --accent-dim:rgba(47,216,240,.14);
+  --merc:#27c4b0; --fer:#e8402f; --rb:#3b6fe0; --mcl:#ff8a1f;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 56px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.lede{font-size:18px;color:var(--fg)}
+.kicker{color:var(--accent)}
+
+/* result strip */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod .pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pod .who{font-family:var(--display);font-weight:700;font-size:17px}
+.pod .gap{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod.p1{border-color:var(--accent)}
+.pod.p1 .pos{color:var(--accent)}
+
+.results{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.results td:first-child{font-family:var(--mono);color:var(--muted);width:2.5em}
+.results td:last-child{font-family:var(--mono);text-align:right;color:var(--muted)}
+.tbl{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* takeaways */
+.takes{display:flex;flex-direction:column;gap:22px}
+.take{display:flex;flex-direction:column;gap:6px}
+
+/* clinch readout */
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gaugerow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
+.gaugerow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.target{border-top:1px dashed var(--accent);padding-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* standings */
+.stand{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stand th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 4px 6px}
+.stand td{padding:8px 4px;border-top:1px solid var(--line)}
+.stand td.r,.stand th.r{text-align:right;font-family:var(--mono)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.two > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal{display:flex;flex-direction:column}
+.cal div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cal .d{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cal .next .d,.cal .next span{color:var(--accent)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.cta{background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:420px){.podium{grid-template-columns:1fr}.gaugerow{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:3.2em 5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+a.row:hover .t,a.row:focus-visible .t{color:var(--accent)}
+.row .n{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .t b{font-family:var(--display);font-size:16px}
+.row .t span{font-size:14px;color:var(--muted)}
+.row.soon{opacity:.55}
+.row.latest .n{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">THE FULL GRID <span>REVIEW</span></div>
+    <div class="label">Weekly digest · Nov 16, 2026</div>
+  </header>
+  <a class="back" href="./">← All issues</a>
+
+  <section>
+    <div class="label kicker">Weekly digest · Off week before Las Vegas</div>
+    <h1>Both crowns are in Brackley. The fight for second heads to the Strip.</h1>
+    <p class="lede">A quiet week on track, but F1 locked in its Middle East finale, Mercedes explained its Brazil slump, the champion met Italy's president, and Wolff drew level with Ron Dennis.</p>
+  </section>
+
+  <section>
+    <div class="label">The week in F1</div>
+    <div class="takes">
+      <div class="take">
+        <h3>The season will end in Qatar and Abu Dhabi</h3>
+        <p>F1 confirmed on Tuesday that the last two rounds go ahead as scheduled: Qatar at Lusail on Nov 27–29 and the Abu Dhabi finale at Yas Marina on Dec 4–6. Imola, kept on standby in case the conflict in the region forced a change, has been stood down. The FIA added that if the two Middle East races can't run after all, no replacement will be sought and Las Vegas would become the final round. F1 says it will keep monitoring the situation.</p>
+      </div>
+      <div class="take">
+        <h3>Mercedes explains what went wrong in Brazil</h3>
+        <p>Technical director James Allison said standing water after the switch to slicks left both Mercedes drivers on tyres that stayed cold for many laps, and that Antonelli's lap-20 spin at Turn 1 badly flat-spotted his set. Once the car settled he matched Norris but not Russell. Late in the race, both drivers pushed too hard on their second set of intermediates when the rain returned and damaged the rears, which Allison blamed for the closing slump. He said Mercedes weren't the only team caught out; Verstappen was among those complaining about a car that turned tricky mid-race.</p>
+      </div>
+      <div class="take">
+        <h3>Wolff joins Ron Dennis and Frank Williams in the record books</h3>
+        <p>Mercedes' title in Brazil was its ninth constructors' crown under Toto Wolff, matching Sir Frank Williams' nine. Add eight drivers' titles (six for Hamilton, one each for Rosberg and Antonelli) and Wolff's total of 17 equals Ron Dennis's overall haul. Wolff played it down, saying he doesn't put himself in their league.</p>
+      </div>
+      <div class="take">
+        <h3>Antonelli at the Quirinale</h3>
+        <p>Italian president Sergio Mattarella received the new champion in Rome on Friday. Antonelli gave him a helmet from his title season, and Mattarella said he hopes to attend a race next year; Antonelli suggested Monza. Separately, San Marino made him a Commander of the Order of Saint Agatha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Paddock notes</div>
+    <p><strong>Vasseur concedes, and looks to 2027.</strong> Ferrari's team boss said the team knew from day one that a power deficit would make 2026 hard, while rating the SF-26 chassis as competitive. He congratulated Mercedes and promised Ferrari would be back to fight next year.</p>
+    <p><strong>Red Bull's half-season turnaround.</strong> Laurent Mekies said Red Bull has clawed back more than a second to Mercedes since the opening rounds, shrinking a gap of 1.3–1.4 seconds to around three tenths. The team sits third in the constructors' standings, 95 points behind Ferrari and 17 ahead of McLaren.</p>
+    <p><strong>Audi still unhappy with Hülkenberg's Brazil penalty.</strong> Racing director Allan McNish called the 10-second penalty for the Colapinto incident "very debatable," arguing it wasn't clear who owned the corner. Audi will accept the ruling; nothing has changed in the result.</p>
+    <p><strong>De Vries back in an F1 car.</strong> Nyck de Vries ran 69 laps in McLaren's 2025 car at Jerez in a private test, sharing the session with reserve Leonardo Fornaroli, who added 58.</p>
+    <p><strong>Talk, not news.</strong> Former Liberty Media boss Greg Maffei predicted F1 won't be publicly traded by 2028. That's an opinion at an investor conference, not an announced sale.</p>
+  </section>
+
+  <section>
+    <div class="label">Countdown · The fight for second</div>
+    <h2>Five drivers, 33 points, 75 still to play for</h2>
+    <div class="readout">
+      <div class="gaugerow"><span>Verstappen</span><div class="bar"><i style="width:100%;background:var(--rb)"></i></div><span class="n">279</span></div>
+      <div class="gaugerow"><span>Russell</span><div class="bar"><i style="width:93.9%;background:var(--merc)"></i></div><span class="n">262</span></div>
+      <div class="gaugerow"><span>Hamilton</span><div class="bar"><i style="width:93.5%;background:var(--fer)"></i></div><span class="n">261</span></div>
+      <div class="gaugerow"><span>Leclerc</span><div class="bar"><i style="width:89.2%;background:var(--fer)"></i></div><span class="n">249</span></div>
+      <div class="gaugerow"><span>Norris</span><div class="bar"><i style="width:88.2%;background:var(--mcl)"></i></div><span class="n">246</span></div>
+      <div class="target">Verstappen leads by 17 · Points left: 75 · No sprints remain</div>
+    </div>
+    <p>Verstappen has the cushion, but 17 points is less than one win's swing. If Russell won Vegas and Verstappen finished seventh or lower, second place would change hands before Qatar. The constructors' runner-up spot is also open: Red Bull is 95 behind Ferrari with 129 team points left, so Ferrari need a solid Vegas to put it away.</p>
+    <p><strong>A little Vegas history.</strong> The Strip circuit has hosted three modern races: Verstappen won in 2023 and 2025, Russell in 2024. It's a 6.2 km layout with a long flat-out run down the Strip, and cold night temperatures that make tyre warm-up the big challenge. After Brazil, that sounds familiar to Mercedes.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">Drivers' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="r">Gap</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Antonelli</td><td class="r">390</td><td class="r">–</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--rb)"></span>Verstappen</td><td class="r">279</td><td class="r">-111</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--merc)"></span>Russell</td><td class="r">262</td><td class="r">-128</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--fer)"></span>Hamilton</td><td class="r">261</td><td class="r">-129</td></tr>
+            <tr><td class="mono">5</td><td><span class="sw" style="background:var(--fer)"></span>Leclerc</td><td class="r">249</td><td class="r">-141</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="label">Constructors' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Mercedes</td><td class="r">652</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--fer)"></span>Ferrari</td><td class="r">510</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--rb)"></span>Red Bull</td><td class="r">415</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>McLaren</td><td class="r">398</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Unchanged since Brazil. Both titles belong to Mercedes; three rounds remain.</p>
+  </section>
+
+  <section>
+    <div class="label">Next up</div>
+    <div class="cal">
+      <div class="next"><span class="d">Nov 22</span><span>Las Vegas GP · lights out Saturday 8pm local (04:00 GMT Sunday) · 50 laps</span></div>
+      <div><span class="d">Nov 29</span><span>Qatar GP · Lusail</span></div>
+      <div><span class="d">Dec 6</span><span>Abu Dhabi GP · season finale</span></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>Catch up before Vegas</h3>
+    <p>The Brazil recap and every 2026 race breakdown are on <a href="https://www.youtube.com/@FullGridReview" target="_blank" rel="noopener">YouTube @FullGridReview</a> and <a href="https://www.tiktok.com/@fullgridreview" target="_blank" rel="noopener">TikTok @fullgridreview</a>. The Las Vegas recap lands the Monday after the race.</p>
+    <p>Follow along on <a href="https://www.facebook.com/fullgridreview" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/fullgridreview" target="_blank" rel="noopener">Instagram</a> @fullgridreview.</p>
+  </div>
+
+  <nav class="nav"><a href="brazil.html">← Round 20 · Brazil</a><span></span></nav>
+  <footer class="foot">
+    <p>Forwarded this? Subscribe free at fullgridreview.com.</p>
+    <p>The Full Grid Review is an independent fan channel, not affiliated with Formula 1 or any team. Questions or tips: fullgridrev@gmail.com</p>
+  </footer>
+</div>
+
+</body></html>

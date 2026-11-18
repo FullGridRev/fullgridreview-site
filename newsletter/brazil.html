@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGR Weekly · Round 20 · Brazilian Grand Prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* Layout: one 640px reading column, like an email, with telemetry-style data readouts. Single dark look, matching fullgridreview.com. */
+:root{
+  color-scheme: dark;
+  --bg:#0d0f12;
+  --panel:#141820;
+  --line:#232a35;
+  --fg:#e6ebf2;
+  --muted:#8b97a8;
+  --accent:#2fd8f0;
+  --accent-dim:rgba(47,216,240,.14);
+  --merc:#27c4b0; --fer:#e8402f; --rb:#3b6fe0; --mcl:#ff8a1f;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 56px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.lede{font-size:18px;color:var(--fg)}
+.kicker{color:var(--accent)}
+
+/* result strip */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod .pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pod .who{font-family:var(--display);font-weight:700;font-size:17px}
+.pod .gap{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod.p1{border-color:var(--accent)}
+.pod.p1 .pos{color:var(--accent)}
+
+.results{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.results td:first-child{font-family:var(--mono);color:var(--muted);width:2.5em}
+.results td:last-child{font-family:var(--mono);text-align:right;color:var(--muted)}
+.tbl{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* takeaways */
+.takes{display:flex;flex-direction:column;gap:22px}
+.take{display:flex;flex-direction:column;gap:6px}
+
+/* clinch readout */
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gaugerow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
+.gaugerow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.target{border-top:1px dashed var(--accent);padding-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* standings */
+.stand{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stand th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 4px 6px}
+.stand td{padding:8px 4px;border-top:1px solid var(--line)}
+.stand td.r,.stand th.r{text-align:right;font-family:var(--mono)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.two > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal{display:flex;flex-direction:column}
+.cal div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cal .d{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cal .next .d,.cal .next span{color:var(--accent)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.cta{background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:420px){.podium{grid-template-columns:1fr}.gaugerow{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:3.2em 5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+a.row:hover .t,a.row:focus-visible .t{color:var(--accent)}
+.row .n{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .t b{font-family:var(--display);font-size:16px}
+.row .t span{font-size:14px;color:var(--muted)}
+.row.soon{opacity:.55}
+.row.latest .n{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">THE FULL GRID <span>REVIEW</span></div>
+    <div class="label">Round 20 · Nov 9, 2026</div>
+  </header>
+  <a class="back" href="./">← All issues</a>
+
+  <section>
+    <div class="label kicker">Round 20 · Grand Prix · Interlagos</div>
+    <h1>Norris wins in the wet as Antonelli spins away the lead</h1>
+    <p class="lede">The new champion pulled clear on a soaked Interlagos and then threw it away on lap 20, handing Lando Norris his third win of the year while Max Verstappen charged from the back row to second and Mercedes sealed the constructors' title.</p>
+  </section>
+
+  <section>
+    <div class="label">The result</div>
+    <div class="podium">
+      <div class="pod p1"><span class="pos">P1</span><span class="who">Norris</span><span class="gap">McLaren · 71 laps</span></div>
+      <div class="pod"><span class="pos">P2</span><span class="who">Verstappen</span><span class="gap">Red Bull · +14.602s</span></div>
+      <div class="pod"><span class="pos">P3</span><span class="who">Hadjar</span><span class="gap">Red Bull · +24.485s</span></div>
+    </div>
+    <div class="tbl">
+      <table class="results">
+        <tr><td>4</td><td>George Russell</td><td>Mercedes</td><td>+34.0s</td></tr>
+        <tr><td>5</td><td>Kimi Antonelli</td><td>Mercedes</td><td>+41.0s</td></tr>
+        <tr><td>6</td><td>Oscar Piastri</td><td>McLaren</td><td>+56.5s</td></tr>
+        <tr><td>7</td><td>Liam Lawson</td><td>Racing Bulls</td><td>+1:15.4</td></tr>
+        <tr><td>8</td><td>Charles Leclerc</td><td>Ferrari</td><td>+1:18.6</td></tr>
+        <tr><td>9</td><td>Lewis Hamilton</td><td>Ferrari</td><td>+1 lap</td></tr>
+        <tr><td>10</td><td>Nico Hülkenberg</td><td>Audi</td><td>+1 lap</td></tr>
+      </table>
+    </div>
+    <p class="note">Pole: Norris, in wet qualifying, by two tenths from Russell. No sprint this weekend. Retired: Stroll (battery, lap 30). Did not start: Bottas (stuck wheel nut on the grid). Grid drops for power-unit changes: Hamilton, Verstappen, Pérez, Leclerc, Lindblad, Bortoleto, Russell. Penalties: Leclerc 5s after the race for contact with Lawson, dropping him from seventh to eighth; Hülkenberg 10s (collision with Colapinto); Albon 5s (unsafe rejoin); Antonelli and Bearman 5s each for unsafe pit releases, with no change to their positions. Fastest lap: Antonelli.</p>
+  </section>
+
+  <section>
+    <div class="label">What happened</div>
+    <p>Everyone started on intermediates on a wet track. Norris had pole but Antonelli beat him off the line and quickly built a gap, looking every inch the new champion. Hamilton was the first to gamble on slicks on lap 15 as the circuit dried, and the rest followed. That's where Antonelli's afternoon turned: after his stop the Mercedes was a handful, Norris closed in, and on lap 20 Antonelli spun off right in front of him. Norris took the lead back and was never seriously threatened again, even when rain returned and grew heavier over the closing laps.</p>
+    <p>The drive of the day came from further back. Verstappen started on the back row after a 30-place engine penalty, picked his way past Albon, Piastri and Hamilton, and used an early second stop to jump more cars. He briefly ate into Norris's lead late on, but Norris answered and won by 14.6 seconds. Isack Hadjar made it a double Red Bull podium. Mercedes swapped its cars to put Russell fourth ahead of Antonelli, while Ferrari had a miserable day: Hamilton, starting at the back after a huge engine penalty, spun on the way into the pits in the rain and finished a lap down, and Leclerc lost seventh to a post-race penalty.</p>
+  </section>
+
+  <section>
+    <div class="label">Why it matters</div>
+    <div class="takes">
+      <div class="take">
+        <h3>Mercedes are constructors' champions</h3>
+        <p>With neither Ferrari in the top six, Mercedes now lead by 142 points with only 129 left on the table. It's the team's ninth constructors' title, level with Williams, and the first since 2021. Both 2026 crowns now belong to Brackley.</p>
+      </div>
+      <div class="take">
+        <h3>Verstappen tightens his grip on second</h3>
+        <p>Back row to P2 is his fifth straight podium, and it stretches his lead over Russell for runner-up to 17 points. Hamilton slips to fourth, a point behind Russell, after Ferrari's worst afternoon in weeks.</p>
+      </div>
+      <div class="take">
+        <h3>A champion's wobble, not a crisis</h3>
+        <p>Antonelli led, set the fastest lap and still recovered to fifth after the spin. The title is long gone for everyone else, but it was a reminder that his first race as champion came in the trickiest conditions of the year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">What it means · The fight for second</div>
+    <h2>17 points, three races, five drivers</h2>
+    <div class="readout">
+      <div class="gaugerow"><span>Verstappen</span><div class="bar"><i style="width:100%;background:var(--rb)"></i></div><span class="n">279</span></div>
+      <div class="gaugerow"><span>Russell</span><div class="bar"><i style="width:93.9%;background:var(--merc)"></i></div><span class="n">262</span></div>
+      <div class="gaugerow"><span>Hamilton</span><div class="bar"><i style="width:93.5%;background:var(--fer)"></i></div><span class="n">261</span></div>
+      <div class="gaugerow"><span>Leclerc</span><div class="bar"><i style="width:89.2%;background:var(--fer)"></i></div><span class="n">249</span></div>
+      <div class="gaugerow"><span>Norris</span><div class="bar"><i style="width:88.2%;background:var(--mcl)"></i></div><span class="n">246</span></div>
+      <div class="target">Verstappen leads by 17 · Points left: 75</div>
+    </div>
+    <p>Three Grands Prix remain and none has a sprint, so 75 points are still available to each driver. Norris's win drags him into the picture: he is 33 behind Verstappen, still mathematically in range. Russell and Hamilton are separated by a single point.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">Drivers' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="r">Gap</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Antonelli</td><td class="r">390</td><td class="r">–</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--rb)"></span>Verstappen</td><td class="r">279</td><td class="r">-111</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--merc)"></span>Russell</td><td class="r">262</td><td class="r">-128</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--fer)"></span>Hamilton</td><td class="r">261</td><td class="r">-129</td></tr>
+            <tr><td class="mono">5</td><td><span class="sw" style="background:var(--fer)"></span>Leclerc</td><td class="r">249</td><td class="r">-141</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="label">Constructors' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Mercedes</td><td class="r">652</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--fer)"></span>Ferrari</td><td class="r">510</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--rb)"></span>Red Bull</td><td class="r">415</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>McLaren</td><td class="r">398</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Mercedes are confirmed constructors' champions. Norris is sixth on 246, three behind Leclerc.</p>
+  </section>
+
+  <section>
+    <div class="label">Next up</div>
+    <div class="cal">
+      <div class="next"><span class="d">Nov 22</span><span>Las Vegas GP · under the lights on the Strip</span></div>
+      <div><span class="d">Nov 29</span><span>Qatar GP</span></div>
+      <div><span class="d">Dec 6</span><span>Abu Dhabi GP · season finale</span></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>Watch the full Brazil recap</h3>
+    <p>The video breakdown is on <a href="https://www.youtube.com/@FullGridReview" target="_blank" rel="noopener">YouTube @FullGridReview</a> and <a href="https://www.tiktok.com/@fullgridreview" target="_blank" rel="noopener">TikTok @fullgridreview</a>. The Las Vegas recap lands the Monday after the race.</p>
+    <p>Follow along on <a href="https://www.facebook.com/fullgridreview" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/fullgridreview" target="_blank" rel="noopener">Instagram</a> @fullgridreview.</p>
+  </div>
+
+  <nav class="nav"><a href="mexico.html">← Round 19 · Mexico City</a><a href="weekly-2026-11-16.html">Weekly digest · Nov 16 →</a></nav>
+  <footer class="foot">
+    <p>Forwarded this? Subscribe free at fullgridreview.com.</p>
+    <p>The Full Grid Review is an independent fan channel, not affiliated with Formula 1 or any team. Questions or tips: fullgridrev@gmail.com</p>
+  </footer>
+</div>
+
+</body></html>
