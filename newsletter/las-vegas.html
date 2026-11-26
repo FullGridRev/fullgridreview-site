@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGR Weekly · Round 21 · Las Vegas Grand Prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* Layout: one 640px reading column, like an email, with telemetry-style data readouts. Single dark look, matching fullgridreview.com. */
+:root{
+  color-scheme: dark;
+  --bg:#0d0f12;
+  --panel:#141820;
+  --line:#232a35;
+  --fg:#e6ebf2;
+  --muted:#8b97a8;
+  --accent:#2fd8f0;
+  --accent-dim:rgba(47,216,240,.14);
+  --merc:#27c4b0; --fer:#e8402f; --rb:#3b6fe0; --mcl:#ff8a1f;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 56px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.lede{font-size:18px;color:var(--fg)}
+.kicker{color:var(--accent)}
+
+/* result strip */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod .pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pod .who{font-family:var(--display);font-weight:700;font-size:17px}
+.pod .gap{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod.p1{border-color:var(--accent)}
+.pod.p1 .pos{color:var(--accent)}
+
+.results{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.results td:first-child{font-family:var(--mono);color:var(--muted);width:2.5em}
+.results td:last-child{font-family:var(--mono);text-align:right;color:var(--muted)}
+.tbl{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* takeaways */
+.takes{display:flex;flex-direction:column;gap:22px}
+.take{display:flex;flex-direction:column;gap:6px}
+
+/* clinch readout */
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gaugerow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
+.gaugerow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.target{border-top:1px dashed var(--accent);padding-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* standings */
+.stand{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stand th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 4px 6px}
+.stand td{padding:8px 4px;border-top:1px solid var(--line)}
+.stand td.r,.stand th.r{text-align:right;font-family:var(--mono)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.two > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal{display:flex;flex-direction:column}
+.cal div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cal .d{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cal .next .d,.cal .next span{color:var(--accent)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.cta{background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:420px){.podium{grid-template-columns:1fr}.gaugerow{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:3.2em 5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+a.row:hover .t,a.row:focus-visible .t{color:var(--accent)}
+.row .n{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .t b{font-family:var(--display);font-size:16px}
+.row .t span{font-size:14px;color:var(--muted)}
+.row.soon{opacity:.55}
+.row.latest .n{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">THE FULL GRID <span>REVIEW</span></div>
+    <div class="label">Round 21 · Nov 23, 2026</div>
+  </header>
+  <a class="back" href="./">← All issues</a>
+
+  <section>
+    <div class="label kicker">Round 21 · Grand Prix · Las Vegas Strip Circuit</div>
+    <h1>Verstappen wins a 34-lead-change thriller on the Strip</h1>
+    <p class="lede">Max Verstappen survived a race-long duel with George Russell and a late McLaren charge to win in Las Vegas by six tenths, a result that all but locks up second in the championship.</p>
+  </section>
+
+  <section>
+    <div class="label">The result</div>
+    <div class="podium">
+      <div class="pod p1"><span class="pos">P1</span><span class="who">Verstappen</span><span class="gap">Red Bull · 50 laps</span></div>
+      <div class="pod"><span class="pos">P2</span><span class="who">Norris</span><span class="gap">McLaren · +0.639s</span></div>
+      <div class="pod"><span class="pos">P3</span><span class="who">Piastri</span><span class="gap">McLaren · +1.529s</span></div>
+    </div>
+    <div class="tbl">
+      <table class="results">
+        <tr><td>4</td><td>Kimi Antonelli</td><td>Mercedes</td><td>+2.574s</td></tr>
+        <tr><td>5</td><td>Pierre Gasly</td><td>Alpine</td><td>+2.927s</td></tr>
+        <tr><td>6</td><td>Franco Colapinto</td><td>Alpine</td><td>+7.955s</td></tr>
+        <tr><td>7</td><td>Lewis Hamilton</td><td>Ferrari</td><td>+12.795s</td></tr>
+        <tr><td>8</td><td>Carlos Sainz</td><td>Williams</td><td>+12.938s</td></tr>
+        <tr><td>9</td><td>George Russell</td><td>Mercedes</td><td>+13.192s</td></tr>
+        <tr><td>10</td><td>Charles Leclerc</td><td>Ferrari</td><td>+17.554s</td></tr>
+      </table>
+    </div>
+    <p class="note">Pole: Verstappen, after fastest qualifier Antonelli took a five-place drop for a power-unit change and started sixth. No sprint this weekend. Retired: Pérez (collision with Camara, Safety Car), Lindblad (spun behind the Safety Car and couldn't restart), Alonso (stopped a lap from the end). Did not start: Albon (brakes overheated on the way to the grid). Penalties: Hamilton 10s for gaining an advantage off track while passing Norris; Leclerc 10s for the collision with Hamilton; Hadjar 10s for driving too slowly behind the Safety Car, dropping him from 14th to 15th; Pérez 10s for the Camara collision, converted to a five-place grid drop for Qatar because he had retired. The final classification confirms the top 10 as shown. Grid drops: Piastri (7th to 17th), Sainz, Stroll; Lawson started from the pit lane after a fuel leak.</p>
+  </section>
+
+  <section>
+    <div class="label">What happened</div>
+    <p>Verstappen led away from pole with Russell alongside, and that pairing defined the night. Russell got ahead on lap 2 and again on laps 10, 14, 28 and 37, and every time Verstappen took it straight back on the long run down the Strip. By the flag the lead had changed hands 34 times, a number Verstappen himself called "really, really surreal." Isack Hadjar was a menace early, running as high as second, but he broke his front wing at the Safety Car restart and a 10-second penalty for dawdling behind the Safety Car later dropped him to 15th. The Safety Car itself came out around lap 19, after Sergio Pérez and Rafael Camara tangled at Turns 14–15 and Arvid Lindblad spun to a stop behind the pack.</p>
+    <p>The finish was decided in the last few laps. Ferrari's night unravelled on lap 38 when Leclerc dived up the inside of Hamilton at Turn 7 and the two touched, spinning Hamilton to tenth; he fought back to seventh, while Leclerc took a penalty and scraped tenth. Russell, still in the fight, locked up into the Turn 5 barrier on lap 48, reversed out and limped home ninth. That left the McLarens to chase. Norris had briefly led on lap 34, and from 17th on the grid Piastri had climbed into contention; on the final lap both slipped past Antonelli, who lost drive at the worst moment, and Norris crossed just 0.639s behind Verstappen.</p>
+  </section>
+
+  <section>
+    <div class="label">Why it matters</div>
+    <div class="takes">
+      <div class="take">
+        <h3>Second place is Verstappen's to lose</h3>
+        <p>His third Vegas win in four years stretches his lead in the race for runner-up to 37 points over Hamilton with 50 left. Russell's crash cost him a big haul, and he now sits level on points with Norris, three behind Hamilton.</p>
+      </div>
+      <div class="take">
+        <h3>McLaren close on Red Bull</h3>
+        <p>A 33-point night puts McLaren nine behind Red Bull in the fight for third in the constructors' standings. Hadjar's pointless race hurt Red Bull here; Ferrari, 77 clear in second, still haven't sealed it.</p>
+      </div>
+      <div class="take">
+        <h3>Alpine's best night in a while</h3>
+        <p>Gasly fifth and Colapinto sixth is an 18-point haul, and Gasly was in the podium fight until the restart. On a track that rewards straight-line speed, the Alpine looked at home.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">What it means · The fight for second</div>
+    <h2>37 points clear, two races, 50 to play for</h2>
+    <div class="readout">
+      <div class="gaugerow"><span>Verstappen</span><div class="bar"><i style="width:100%;background:var(--rb)"></i></div><span class="n">304</span></div>
+      <div class="gaugerow"><span>Hamilton</span><div class="bar"><i style="width:87.8%;background:var(--fer)"></i></div><span class="n">267</span></div>
+      <div class="gaugerow"><span>Russell</span><div class="bar"><i style="width:86.8%;background:var(--merc)"></i></div><span class="n">264</span></div>
+      <div class="gaugerow"><span>Norris</span><div class="bar"><i style="width:86.8%;background:var(--mcl)"></i></div><span class="n">264</span></div>
+      <div class="gaugerow"><span>Leclerc</span><div class="bar"><i style="width:82.2%;background:var(--fer)"></i></div><span class="n">250</span></div>
+      <div class="target">Verstappen leads by 37 · Points left: 50</div>
+    </div>
+    <p>If Verstappen leaves Qatar more than 25 points clear, second is his before Abu Dhabi. In practice Hamilton needs to take at least 13 points out of him at Lusail to keep the fight alive, and Russell and Norris, 40 back, need even more. Leclerc, 54 back, is out of the running for second. In the constructors' race, Ferrari seal second in Qatar if they leave Lusail more than 43 points clear of Red Bull.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">Drivers' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="r">Gap</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Antonelli</td><td class="r">402</td><td class="r">–</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--rb)"></span>Verstappen</td><td class="r">304</td><td class="r">-98</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--fer)"></span>Hamilton</td><td class="r">267</td><td class="r">-135</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--merc)"></span>Russell</td><td class="r">264</td><td class="r">-138</td></tr>
+            <tr><td class="mono">5</td><td><span class="sw" style="background:var(--mcl)"></span>Norris</td><td class="r">264</td><td class="r">-138</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="label">Constructors' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Mercedes</td><td class="r">666</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--fer)"></span>Ferrari</td><td class="r">517</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--rb)"></span>Red Bull</td><td class="r">440</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>McLaren</td><td class="r">431</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Russell and Norris are level on 264, with Russell ahead on countback. Leclerc is sixth on 250. Both titles already belong to Mercedes; 86 constructors' points remain.</p>
+  </section>
+
+  <section>
+    <div class="label">Since the flag</div>
+    <p><strong>Pérez takes a Qatar grid drop.</strong> The stewards ruled that Pérez never got his front axle alongside Camara's mirror on the run to Turn 14, so he "had not earned the right to the corner" and was wholly to blame. Because he retired, his 10-second penalty became five places on the Qatar grid. Pérez said he closed quickly on the straight and that Camara told him afterwards he hadn't seen him coming.</p>
+    <p><strong>Ferrari's friendly fire, again.</strong> Fred Vasseur called the Leclerc–Hamilton clash unacceptable and planned to talk to both drivers. Hamilton, for his part, thought his own off-track penalty earlier in the race was very harsh.</p>
+    <p><strong>Camara stays on at Haas.</strong> Haas confirmed Rafael Camara for Qatar and Abu Dhabi, ahead of his full 2027 seat. Oliver Bearman is the last driver on the 2027 grid without a signed deal, though team boss Ayao Komatsu says everyone is aligned.</p>
+    <p><strong>Qatar, by the numbers.</strong> No sprint, 57 laps, and Pirelli's hardest trio (C1–C3). Stints are capped at 27 laps, which makes at least two stops mandatory for everyone. The forecast is dry.</p>
+  </section>
+
+  <section>
+    <div class="label">Next up</div>
+    <div class="cal">
+      <div class="next"><span class="d">Nov 29</span><span>Qatar GP · Lusail · lights out 7pm local (16:00 GMT) · 57 laps</span></div>
+      <div><span class="d">Dec 6</span><span>Abu Dhabi GP · season finale</span></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>Watch the full Las Vegas recap</h3>
+    <p>The video breakdown is on <a href="https://www.youtube.com/@FullGridReview" target="_blank" rel="noopener">YouTube @FullGridReview</a> and <a href="https://www.tiktok.com/@fullgridreview" target="_blank" rel="noopener">TikTok @fullgridreview</a>. The Qatar recap lands the Monday after the race.</p>
+    <p>Follow along on <a href="https://www.facebook.com/fullgridreview" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/fullgridreview" target="_blank" rel="noopener">Instagram</a> @fullgridreview.</p>
+  </div>
+
+  <nav class="nav"><a href="weekly-2026-11-16.html">← Weekly digest · Nov 16</a><span></span></nav>
+  <footer class="foot">
+    <p>Forwarded this? Subscribe free at fullgridreview.com.</p>
+    <p>The Full Grid Review is an independent fan channel, not affiliated with Formula 1 or any team. Questions or tips: fullgridrev@gmail.com</p>
+  </footer>
+</div>
+
+</body></html>
