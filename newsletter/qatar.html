@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGR Weekly · Round 22 · Qatar Grand Prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* Layout: one 640px reading column, like an email, with telemetry-style data readouts. Single dark look, matching fullgridreview.com. */
+:root{
+  color-scheme: dark;
+  --bg:#0d0f12;
+  --panel:#141820;
+  --line:#232a35;
+  --fg:#e6ebf2;
+  --muted:#8b97a8;
+  --accent:#2fd8f0;
+  --accent-dim:rgba(47,216,240,.14);
+  --merc:#27c4b0; --fer:#e8402f; --rb:#3b6fe0; --mcl:#ff8a1f;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 56px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.lede{font-size:18px;color:var(--fg)}
+.kicker{color:var(--accent)}
+
+/* result strip */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod .pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pod .who{font-family:var(--display);font-weight:700;font-size:17px}
+.pod .gap{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod.p1{border-color:var(--accent)}
+.pod.p1 .pos{color:var(--accent)}
+
+.results{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.results td:first-child{font-family:var(--mono);color:var(--muted);width:2.5em}
+.results td:last-child{font-family:var(--mono);text-align:right;color:var(--muted)}
+.tbl{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* takeaways */
+.takes{display:flex;flex-direction:column;gap:22px}
+.take{display:flex;flex-direction:column;gap:6px}
+
+/* clinch readout */
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gaugerow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
+.gaugerow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.target{border-top:1px dashed var(--accent);padding-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* standings */
+.stand{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stand th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 4px 6px}
+.stand td{padding:8px 4px;border-top:1px solid var(--line)}
+.stand td.r,.stand th.r{text-align:right;font-family:var(--mono)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.two > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal{display:flex;flex-direction:column}
+.cal div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cal .d{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cal .next .d,.cal .next span{color:var(--accent)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.cta{background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:420px){.podium{grid-template-columns:1fr}.gaugerow{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:3.2em 5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+a.row:hover .t,a.row:focus-visible .t{color:var(--accent)}
+.row .n{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .t b{font-family:var(--display);font-size:16px}
+.row .t span{font-size:14px;color:var(--muted)}
+.row.soon{opacity:.55}
+.row.latest .n{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">THE FULL GRID <span>REVIEW</span></div>
+    <div class="label">Round 22 · Nov 30, 2026</div>
+  </header>
+  <a class="back" href="./">← All issues</a>
+
+  <section>
+    <div class="label kicker">Round 22 · Grand Prix · Lusail International Circuit</div>
+    <h1>Antonelli wins in Qatar as debris wrecks Russell's day</h1>
+    <p class="lede">The new champion led a Mercedes one-two by more than half a minute after a chunk of debris lodged in Russell's floor, and Lusail settled second place in both championships with a round to spare.</p>
+  </section>
+
+  <section>
+    <div class="label">The result</div>
+    <div class="podium">
+      <div class="pod p1"><span class="pos">P1</span><span class="who">Antonelli</span><span class="gap">Mercedes · 57 laps</span></div>
+      <div class="pod"><span class="pos">P2</span><span class="who">Russell</span><span class="gap">Mercedes · +31.476s</span></div>
+      <div class="pod"><span class="pos">P3</span><span class="who">Piastri</span><span class="gap">McLaren · +33.017s</span></div>
+    </div>
+    <div class="tbl">
+      <table class="results">
+        <tr><td>4</td><td>Max Verstappen</td><td>Red Bull</td><td>+34.254s</td></tr>
+        <tr><td>5</td><td>Lando Norris</td><td>McLaren</td><td>+39.131s</td></tr>
+        <tr><td>6</td><td>Lewis Hamilton</td><td>Ferrari</td><td>+57.518s</td></tr>
+        <tr><td>7</td><td>Charles Leclerc</td><td>Ferrari</td><td>+58.001s</td></tr>
+        <tr><td>8</td><td>Isack Hadjar</td><td>Red Bull</td><td>+59.323s</td></tr>
+        <tr><td>9</td><td>Liam Lawson</td><td>Racing Bulls</td><td>+1 lap</td></tr>
+        <tr><td>10</td><td>Gabriel Bortoleto</td><td>Audi</td><td>+1 lap</td></tr>
+      </table>
+    </div>
+    <p class="note">Pole: Russell, with Antonelli alongside. No sprint this weekend. Fastest lap: Antonelli, 1:25.407 on lap 37. Retired: Lindblad (after 12 laps, following a lap-one trip through the Turn 2 gravel), Stroll (25 laps), Alonso (34 laps). No penalties were handed out during or after the race; the stewards took no action over Lindblad's opening-lap incident. Before the race, Camara took a three-place grid drop for impeding Bortoleto in qualifying. The official classification confirms the top 10 as shown.</p>
+  </section>
+
+  <section>
+    <div class="label">What happened</div>
+    <p>Russell converted pole into the lead, with Antonelli tucked in behind and Piastri jumping to third while Norris fell to sixth. Hadjar damaged his front wing on the opening lap and Lindblad went off at Turn 2, and on lap 2 Russell ran over debris from that first-lap scramble. A part ended up wedged under the floor of his Mercedes, costing him downforce for the rest of the afternoon. Antonelli had a look on lap 4, Russell ran wide, and Toto Wolff told both drivers that was enough racing. A Virtual Safety Car for debris on lap 11 triggered a wave of stops, with Mercedes double-stacking their cars, while Ferrari stayed out and Leclerc briefly led. His stop on lap 15 went wrong at the right rear and dropped him to 13th.</p>
+    <p>With every car facing a 27-lap tyre limit, this was always a two-stopper, and the second round of stops decided it. Antonelli closed to within a second by lap 30 and asked three times on the radio whether he should be let through. He never needed the answer: Russell's second stop on lap 34 ran long because the crew couldn't clear all the debris from his car, and when Antonelli pitted a lap later he came out more than eight seconds clear. From there he pulled away to win by 31.5 seconds, his first win since Austin. Russell held second with Piastri 1.5 seconds behind him, and Verstappen took fourth just over a second further back. Ferrari asked Leclerc to hold station behind Hamilton in the closing laps.</p>
+  </section>
+
+  <section>
+    <div class="label">Why it matters</div>
+    <div class="takes">
+      <div class="take">
+        <h3>Verstappen is the runner-up</h3>
+        <p>Fourth place was enough. Verstappen leaves Qatar 34 points ahead of Russell with only 25 left to win, so second in the drivers' championship is his before Abu Dhabi.</p>
+      </div>
+      <div class="take">
+        <h3>Ferrari lock up second</h3>
+        <p>Hamilton and Leclerc's 14 points put Ferrari 75 clear of the next team with 43 left, sealing second in the constructors' standings with a round to spare.</p>
+      </div>
+      <div class="take">
+        <h3>Third place is wide open in both</h3>
+        <p>Russell's 18 points lift him to third among the drivers, seven ahead of Hamilton and eight ahead of Norris. In the constructors' race McLaren outscored Red Bull 25 to 16 and the two are now dead level on 456.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">What it means · The fight for third</div>
+    <h2>Eight points cover three drivers, one race to go</h2>
+    <div class="readout">
+      <div class="gaugerow"><span>Russell</span><div class="bar"><i style="width:100%;background:var(--merc)"></i></div><span class="n">282</span></div>
+      <div class="gaugerow"><span>Hamilton</span><div class="bar"><i style="width:97.5%;background:var(--fer)"></i></div><span class="n">275</span></div>
+      <div class="gaugerow"><span>Norris</span><div class="bar"><i style="width:97.2%;background:var(--mcl)"></i></div><span class="n">274</span></div>
+      <div class="gaugerow"><span>Leclerc</span><div class="bar"><i style="width:90.8%;background:var(--fer)"></i></div><span class="n">256</span></div>
+      <div class="target">Russell leads by 7 · Points left: 25</div>
+    </div>
+    <p>Russell finishes third if he stays within seven points of Hamilton and eight of Norris in Abu Dhabi. Hamilton or Norris need to beat him by a clear margin, for example a podium while Russell finishes well down the order. Leclerc, 26 back, can no longer catch Russell. In the constructors' race, Red Bull and McLaren are level on 456 with Red Bull ahead on countback, so whichever team outscores the other at Yas Marina takes third.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">Drivers' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="r">Gap</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Antonelli</td><td class="r">427</td><td class="r">–</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--rb)"></span>Verstappen</td><td class="r">316</td><td class="r">-111</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--merc)"></span>Russell</td><td class="r">282</td><td class="r">-145</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--fer)"></span>Hamilton</td><td class="r">275</td><td class="r">-152</td></tr>
+            <tr><td class="mono">5</td><td><span class="sw" style="background:var(--mcl)"></span>Norris</td><td class="r">274</td><td class="r">-153</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="label">Constructors' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Mercedes</td><td class="r">709</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--fer)"></span>Ferrari</td><td class="r">531</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--rb)"></span>Red Bull</td><td class="r">456</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>McLaren</td><td class="r">456</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Leclerc is sixth on 256 and Piastri seventh on 182. Red Bull and McLaren are level on points, with Red Bull ahead on countback. 25 drivers' points and 43 constructors' points remain.</p>
+  </section>
+
+  <section>
+    <div class="label">Since the flag</div>
+    <p><strong>No post-race penalties.</strong> The result stands as it finished, with no stewards' decisions changing the classification.</p>
+    <p><strong>Mercedes explain Russell's afternoon.</strong> The team said the debris was trapped in the floor from as early as the second lap and cost Russell aerodynamic performance all race. Wolff summed it up on the radio afterwards: "It's like it's jinxed to be honest."</p>
+    <p><strong>Antonelli's verdict.</strong> The champion said the car felt unreal in clean air, and his fastest lap of the race came on lap 37, two laps after his second stop.</p>
+    <p><strong>Ferrari's pit-stop wobble.</strong> Leclerc's first stop was slowed by a right-rear wheel-gun problem that dropped him to 13th. He recovered to seventh, finishing just behind Hamilton after the team told him to hold position.</p>
+  </section>
+
+  <section>
+    <div class="label">Next up</div>
+    <div class="cal">
+      <div class="next"><span class="d">Dec 6</span><span>Abu Dhabi GP · Yas Marina · season finale</span></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h3>Watch the full Qatar recap</h3>
+    <p>The video breakdown is on <a href="https://www.youtube.com/@FullGridReview" target="_blank" rel="noopener">YouTube @FullGridReview</a> and <a href="https://www.tiktok.com/@fullgridreview" target="_blank" rel="noopener">TikTok @fullgridreview</a>. The Abu Dhabi recap lands the Monday after the finale.</p>
+    <p>Follow along on <a href="https://www.facebook.com/fullgridreview" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/fullgridreview" target="_blank" rel="noopener">Instagram</a> @fullgridreview.</p>
+  </div>
+
+  <nav class="nav"><a href="las-vegas.html">← Round 21 · Las Vegas</a><span></span></nav>
+  <footer class="foot">
+    <p>Forwarded this? Subscribe free at fullgridreview.com.</p>
+    <p>The Full Grid Review is an independent fan channel, not affiliated with Formula 1 or any team. Questions or tips: fullgridrev@gmail.com</p>
+  </footer>
+</div>
+
+
+</body></html>
