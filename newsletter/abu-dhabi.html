@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGR Weekly · Round 23 · Abu Dhabi Grand Prix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}
+/* Layout: one 640px reading column, like an email, with telemetry-style data readouts. Single dark look, matching fullgridreview.com. */
+:root{
+  color-scheme: dark;
+  --bg:#0d0f12;
+  --panel:#141820;
+  --line:#232a35;
+  --fg:#e6ebf2;
+  --muted:#8b97a8;
+  --accent:#2fd8f0;
+  --accent-dim:rgba(47,216,240,.14);
+  --merc:#27c4b0; --fer:#e8402f; --rb:#3b6fe0; --mcl:#ff8a1f;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 56px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:14px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand span{color:var(--accent)}
+.lede{font-size:18px;color:var(--fg)}
+.kicker{color:var(--accent)}
+
+/* result strip */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pod .pos{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pod .who{font-family:var(--display);font-weight:700;font-size:17px}
+.pod .gap{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pod.p1{border-color:var(--accent)}
+.pod.p1 .pos{color:var(--accent)}
+
+.results{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.results td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.results td:first-child{font-family:var(--mono);color:var(--muted);width:2.5em}
+.results td:last-child{font-family:var(--mono);text-align:right;color:var(--muted)}
+.tbl{overflow-x:auto}
+.note{font-size:13.5px;color:var(--muted)}
+
+/* takeaways */
+.takes{display:flex;flex-direction:column;gap:22px}
+.take{display:flex;flex-direction:column;gap:6px}
+
+/* clinch readout */
+.readout{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.gaugerow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;font-size:14px}
+.gaugerow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.target{border-top:1px dashed var(--accent);padding-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+/* standings */
+.stand{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stand th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 4px 6px}
+.stand td{padding:8px 4px;border-top:1px solid var(--line)}
+.stand td.r,.stand th.r{text-align:right;font-family:var(--mono)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.two > div{min-width:0;display:flex;flex-direction:column;gap:10px}
+
+/* calendar */
+.cal{display:flex;flex-direction:column}
+.cal div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.cal .d{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cal .next .d,.cal .next span{color:var(--accent)}
+
+.foot{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.cta{background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:420px){.podium{grid-template-columns:1fr}.gaugerow{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.back{font-family:var(--mono);font-size:13px;text-decoration:none}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:3.2em 5.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+a.row:hover .t,a.row:focus-visible .t{color:var(--accent)}
+.row .n{font-family:var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .d{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.row .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .t b{font-family:var(--display);font-size:16px}
+.row .t span{font-size:14px;color:var(--muted)}
+.row.soon{opacity:.55}
+.row.latest .n{color:var(--accent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);border-radius:3px;padding:1px 6px;margin-left:8px;vertical-align:middle}
+</style>
+</head><body>
+
+
+<div class="wrap">
+  <header class="mast">
+    <div class="brand">THE FULL GRID <span>REVIEW</span></div>
+    <div class="label">Round 23 · Dec 7, 2026</div>
+  </header>
+  <a class="back" href="./">← All issues</a>
+
+  <section>
+    <div class="label kicker">Round 23 · Grand Prix · Yas Marina Circuit</div>
+    <h1>Verstappen steals the finale on the penultimate lap</h1>
+    <p class="lede">Verstappen ran down Piastri to win a frantic season closer, and a post-race penalty for Norris handed Red Bull third in the constructors' championship by a single point.</p>
+  </section>
+
+  <section>
+    <div class="label">The result</div>
+    <div class="podium">
+      <div class="pod p1"><span class="pos">P1</span><span class="who">Verstappen</span><span class="gap">Red Bull · 58 laps</span></div>
+      <div class="pod"><span class="pos">P2</span><span class="who">Piastri</span><span class="gap">McLaren · +1.672s</span></div>
+      <div class="pod"><span class="pos">P3</span><span class="who">Antonelli</span><span class="gap">Mercedes · +2.315s</span></div>
+    </div>
+    <div class="tbl">
+      <table class="results">
+        <tr><td>4</td><td>George Russell</td><td>Mercedes</td><td>+9.533s</td></tr>
+        <tr><td>5</td><td>Lando Norris</td><td>McLaren</td><td>+13.790s*</td></tr>
+        <tr><td>6</td><td>Lewis Hamilton</td><td>Ferrari</td><td>+15.802s</td></tr>
+        <tr><td>7</td><td>Charles Leclerc</td><td>Ferrari</td><td>+17.050s</td></tr>
+        <tr><td>8</td><td>Isack Hadjar</td><td>Red Bull</td><td>+23.772s</td></tr>
+        <tr><td>9</td><td>Pierre Gasly</td><td>Alpine</td><td>+1:14.443</td></tr>
+        <tr><td>10</td><td>Oliver Bearman</td><td>Haas</td><td>+1:23.174</td></tr>
+      </table>
+    </div>
+    <p class="note">*Includes a five-second post-race penalty that dropped Norris from fourth to fifth. Pole: Hadjar, his first in F1, ahead of Antonelli, Russell and Verstappen. No sprint this weekend. Fastest lap: Verstappen, 1:27.335 on lap 36. Retired: Lindblad (lap 1, after contact with Gasly), Bottas (23 laps, hydraulics), Bortoleto (36 laps, hydraulics). Gasly served a five-second penalty for the Lindblad clash; Lawson's five-second track-limits penalty dropped him from 10th to 13th and promoted Bearman into the points.</p>
+  </section>
+
+  <section>
+    <div class="label">What happened</div>
+    <p>Hadjar's maiden pole didn't survive Turn 1: Antonelli launched better from second and led, while Verstappen climbed from fourth to third and soon got past Hadjar too. Behind them, Gasly ran wide and tagged Lindblad, whose race ended on the spot and brought out a Virtual Safety Car. Red Bull pitted Verstappen early, around lap 14, from soft to medium. He rejoined ninth, but when Antonelli stopped a lap later, his release was held up by Hadjar coming down the pit lane, and Verstappen came out of the stop cycle with the net lead. The mediums didn't suit him, though. He slipped back through the order complaining of a heavy steering wheel, and McLaren, who had kept both cars out long, took over at the front.</p>
+    <p>The race turned on the final stint. Verstappen switched back to softs with about 24 laps to go and started picking cars off: Russell on lap 41, Norris on lap 53, closing on Piastri, who was nursing a one-stop run on mediums. A second VSC for Bortoleto's stopped Audi let Leclerc take cheap softs and jump Hamilton. Antonelli, also on a two-stop plan, passed Norris a lap after Verstappen did. Verstappen cut Piastri's lead to under a second and made the winning move into Turn 9 on lap 57, taking the flag by 1.7 seconds. Behind them, Russell and Norris swapped fourth on the last lap, and Norris crossed the line 0.7 seconds ahead before the stewards stepped in.</p>
+  </section>
+
+  <section>
+    <div class="label">Why it matters</div>
+    <div class="takes">
+      <div class="take">
+        <h3>Verstappen ends the year on a high</h3>
+        <p>A fifth win of 2026, plus fastest lap, wraps up his runner-up season in style. He finishes 99 points behind Antonelli but a comfortable 47 clear of everyone else.</p>
+      </div>
+      <div class="take">
+        <h3>Russell keeps third, Norris pips Hamilton</h3>
+        <p>Fourth place, upgraded by the penalty, gave Russell 12 points and third in the championship on 294. Norris still edged Hamilton for fourth by a single point, 284 to 283, so the penalty didn't change the order among the drivers.</p>
+      </div>
+      <div class="take">
+        <h3>One point, a lot of money</h3>
+        <p>The real cost landed on McLaren. On the road they outscored Red Bull 30 to 29 and would have taken third in the constructors' standings. After the penalty it's Red Bull 485, McLaren 484, a swing reported to be worth around $10m in prize money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">What it means · The fight for third</div>
+    <h2>Red Bull take third by a single point</h2>
+    <div class="readout">
+      <div class="gaugerow"><span>Red Bull</span><div class="bar"><i style="width:100%;background:var(--rb)"></i></div><span class="n">485</span></div>
+      <div class="gaugerow"><span>McLaren</span><div class="bar"><i style="width:99.8%;background:var(--mcl)"></i></div><span class="n">484</span></div>
+      <div class="target">Margin: 1 point · Without the penalty: McLaren 486, Red Bull 485</div>
+    </div>
+    <p>The stewards found that Norris ran off the track at Turn 6 while defending from Russell late in the race and kept the position. He backed off to hand back some of the time he gained, so the penalty was cut from the standard ten seconds to five, but that was enough to drop him behind Russell and move two points from McLaren's column. McLaren say they disagree with the decision and are weighing a right of review, which needs a significant new piece of evidence that wasn't available to the stewards.</p>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <div class="label">Final drivers' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="r">Gap</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Antonelli</td><td class="r">442</td><td class="r">–</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--rb)"></span>Verstappen</td><td class="r">341</td><td class="r">-101</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--merc)"></span>Russell</td><td class="r">294</td><td class="r">-148</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>Norris</td><td class="r">284</td><td class="r">-158</td></tr>
+            <tr><td class="mono">5</td><td><span class="sw" style="background:var(--fer)"></span>Hamilton</td><td class="r">283</td><td class="r">-159</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="label">Final constructors' championship</div>
+        <div class="tbl">
+          <table class="stand">
+            <tr><th>Pos</th><th>Team</th><th class="r">Pts</th></tr>
+            <tr><td class="mono">1</td><td><span class="sw" style="background:var(--merc)"></span>Mercedes</td><td class="r">736</td></tr>
+            <tr><td class="mono">2</td><td><span class="sw" style="background:var(--fer)"></span>Ferrari</td><td class="r">545</td></tr>
+            <tr><td class="mono">3</td><td><span class="sw" style="background:var(--rb)"></span>Red Bull</td><td class="r">485</td></tr>
+            <tr><td class="mono">4</td><td><span class="sw" style="background:var(--mcl)"></span>McLaren</td><td class="r">484</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Leclerc finishes sixth on 262, Piastri seventh on 200 and Hadjar eighth on 130. Racing Bulls (116) are fifth among the teams. Standings include Norris's penalty and could change only if McLaren's challenge succeeds.</p>
+  </section>
+
+  <section>
+    <div class="label">Since the flag</div>
+    <p><strong>Norris penalised after the race.</strong> The stewards gave Norris five seconds for leaving the track and gaining an advantage in his fight with Russell, dropping him to fifth. Red Bull team principal Laurent Mekies backed the decision.</p>
+    <p><strong>McLaren consider a challenge.</strong> Andrea Stella said the team disagrees with the stewards and will look at its options within the deadlines, and Zak Brown said McLaren "strongly disagree." As of Monday no request had been filed. Reports put the practical deadline at Tuesday, ahead of the FIA prize-giving in Shanghai on Saturday.</p>
+    <p><strong>Gasly and Lawson penalties.</strong> Gasly's five seconds for the lap-one contact with Lindblad was served at his first stop and he still finished ninth. Lawson's track-limits penalty cost him his point.</p>
+    <p><strong>Tough luck down the order.</strong> Hadjar's first pole turned into eighth, and Cadillac's first season ended quietly: Bottas retired with a hydraulic problem and Perez finished two laps down. Cadillac end 2026 without a point.</p>
+  </section>
+
+  <section>
+    <div class="label">Next up · The off-season</div>
+    <div class="cal">
+      <div class="next"><span class="d">Dec 12</span><span>FIA prize-giving · Shanghai</span></div>
+      <div><span class="d">Feb 24–27</span><span>Pre-season testing · Bahrain</span></div>
+      <div><span class="d">Mar 14</span><span>2027 opener · Bahrain GP (sprint weekend)</span></div>
+    </div>
+    <p>The 2027 calendar has 24 rounds and a record 10 sprint weekends. FGR Weekly keeps going through the winter with weekly digests of the news that matters.</p>
+  </section>
+
+  <div class="cta">
+    <h3>Watch the full Abu Dhabi recap</h3>
+    <p>The video breakdown is on <a href="https://www.youtube.com/@FullGridReview" target="_blank" rel="noopener">YouTube @FullGridReview</a> and <a href="https://www.tiktok.com/@fullgridreview" target="_blank" rel="noopener">TikTok @fullgridreview</a>, plus our look back at the whole 2026 season over the coming weeks.</p>
+    <p>Follow along on <a href="https://www.facebook.com/fullgridreview" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/fullgridreview" target="_blank" rel="noopener">Instagram</a> @fullgridreview.</p>
+  </div>
+
+  <nav class="nav"><a href="qatar.html">← Round 22 · Qatar</a><span></span></nav>
+  <footer class="foot">
+    <p>Forwarded this? Subscribe free at fullgridreview.com.</p>
+    <p>The Full Grid Review is an independent fan channel, not affiliated with Formula 1 or any team. Questions or tips: fullgridrev@gmail.com</p>
+  </footer>
+</div>
+
+
+</body></html>
